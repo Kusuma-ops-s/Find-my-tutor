@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up </title>
+  <script src="../static/tailwindcss.js"></script>
+  <style>
+    @keyframes fade-in-down {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in-down {
+      animation: fade-in-down 0.5s ease-out;
+    }
+    </style>
+    
+</head>
+<body class="bg-cover bg-center min-h-screen" style="background-image: url('../static/bg2.jpg');">
+  <!-- Overlay -->
+  <div class="bg-black bg-opacity-70 min-h-screen">
+    
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center px-8 py-4 text-white">
+      <div class="text-2xl font-bold">Find My Tutor</div>
+      <ul class="flex gap-6">
+        <li><a href="/" class="hover:text-blue-400">Home</a></li>
+        <li><a href="allfeedbacks" class="hover:text-blue-400">All Feedbacks</a></li>
+  
+      </ul>
+      <div class="flex gap-4">
+        <a href="loginpage" class="px-4 py-2 border border-blue-500 rounded hover:bg-blue-500 transition">Login</a>
+        <a href="tutorsignup" class="px-4 py-2 bg-blue-500 rounded hover:bg-blue-600 transition">Tutor Sign Up</a>
+        <a href="tuteesignup" class="px-4 py-2 border border-blue-500 rounded hover:bg-blue-500 transition">Tutee Sign Up</a>
+        
+    
+      </div>
+    </nav>
+   
+
+
+    <!-- Sign Up Form -->
+    <div class="flex justify-center items-center min-h-[80vh] px-4">
+      <div class="bg-white bg-opacity-90 p-8 rounded-lg shadow-lg w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Create Your Account</h2>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="mb-4">
+            {% for message in messages %}
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative animate-fade-in-down alert-auto-close" role="alert">
+                <span class="block sm:inline">{{ message|safe }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+        <form action="/tutorregister" method="POST" class="space-y-4">
+         <input type="text" name="usn" placeholder="USN" required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+        
+          <input type="text" name="name" placeholder="Full Name" required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+        
+          
+          <input type="email" id="email" name="email" placeholder="Email" onchange="validateEmail()" required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+          <input type="number" id="phone" name="phone" placeholder="Phone Number" onchange="validatephno()" required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+          
+          
+          <select name="branch" required class="w-full p-3 rounded bg-gray-100 text-gray-700 focus:outline-none">
+            <option value="" disabled selected>Select Branch</option>
+            <option value="ECE">ECE</option>
+            <option value="MECHANICAL">MECHANICAL</option>
+             <option value="CSE">CSE</option>
+              <option value="CIVIL">CIVIL</option>
+               <option value="IS">IS</option>
+                <option value="EEE">EEE</option>
+                 <option value="AIML">AIML</option>
+             
+
+            
+          </select>
+
+          <select name="sem" required class="w-full p-3 rounded bg-gray-100 text-gray-700 focus:outline-none">
+            <option value="" disabled selected>Select Semester</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+             <option value="3">3</option>
+              <option value="4">4</option>
+               <option value="5">5</option>
+                <option value="6">6</option>
+                 <option value="7">7</option>
+                 <option value="8">8</option>
+
+            
+          </select>
+        <input type="text" id="subject" name="subject" placeholder="subject"  required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+           <input type="number" id="cie" name="cie" placeholder="cie marks" onchange="validatemarks()"  required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+          <input type="number" id="fees" name="fees" placeholder="fees per class"  required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+           <input type="password" name="password" placeholder="Password" required class="w-full p-3 rounded bg-gray-100 focus:outline-none" />
+          
+          <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded">Sign Up</button>
+        </form>
+        
+        <p class="text-center mt-4 text-gray-700">Already have an account? <a href="loginpage" class="text-blue-600 hover:underline">Sign In</a></p>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    function validatephno(){
+      var phno = document.getElementById("phone").value;
+      var phnolen = phno.length;
+      if(phnolen != 10){
+        alert("Invalid phone number");
+        document.getElementById("phone").value = "";
+      }
+    }
+
+   
+    function validateEmail() {
+      var email = document.getElementById("email").value;
+      // Check if email ends with "@gmail.com"
+      var regex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      if (!regex.test(email)) {
+        alert("Please enter a valid Gmail address (e.g. example@gmail.com).");
+        var email = document.getElementById("email").value="";
+      }
+      
+    }
+
+
+    function validatemarks(){
+      var cie = document.getElementById("cie").value;
+      if(cie<90){
+alert("Eligibility score is 90 or above")
+document.getElementById("cie").value="";
+      }
+    }
+</script>
+
+<script>
+  // Auto-hide flash messages after 4 seconds
+  setTimeout(function () {
+    const alert = document.querySelector('.alert-auto-close');
+    if (alert) {
+      alert.style.display = 'none';
+    }
+  }, 4000);
+</script>
+
+</body>
+</html>

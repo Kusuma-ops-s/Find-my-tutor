@@ -1,0 +1,576 @@
+[
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "flash",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "mysql.connector",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "mysql.connector",
+        "description": "mysql.connector",
+        "detail": "mysql.connector",
+        "documentation": {}
+    },
+    {
+        "label": "Markup",
+        "importPath": "markupsafe",
+        "description": "markupsafe",
+        "isExtraImport": true,
+        "detail": "markupsafe",
+        "documentation": {}
+    },
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "dbconnection",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def dbconnection():\n    con = mq.connect(host='localhost', database='findmytutor',user='root',password='root')\n    return con\n@app.route('/')\ndef home():\n    return render_template('index.html', title='home')\n@app.route('/loginpage')\ndef loginpage():\n    return render_template('login.html',title='login')\n@app.route('/tutorsignup')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def home():\n    return render_template('index.html', title='home')\n@app.route('/loginpage')\ndef loginpage():\n    return render_template('login.html',title='login')\n@app.route('/tutorsignup')\ndef tutorsignup():\n    return render_template('tutorsignup.html',title='tutorsignup')\n@app.route('/tutorregister', methods=['GET', 'POST'])\ndef tutorregister():",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "loginpage",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def loginpage():\n    return render_template('login.html',title='login')\n@app.route('/tutorsignup')\ndef tutorsignup():\n    return render_template('tutorsignup.html',title='tutorsignup')\n@app.route('/tutorregister', methods=['GET', 'POST'])\ndef tutorregister():\n    if request.method == 'POST':\n        usn = request.form['usn']\n        name = request.form['name']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "tutorsignup",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def tutorsignup():\n    return render_template('tutorsignup.html',title='tutorsignup')\n@app.route('/tutorregister', methods=['GET', 'POST'])\ndef tutorregister():\n    if request.method == 'POST':\n        usn = request.form['usn']\n        name = request.form['name']\n        email = request.form['email']\n        phone = request.form['phone']\n        branch = request.form['branch']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "tutorregister",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def tutorregister():\n    if request.method == 'POST':\n        usn = request.form['usn']\n        name = request.form['name']\n        email = request.form['email']\n        phone = request.form['phone']\n        branch = request.form['branch']\n        sem = request.form['sem']\n        subject = request.form['subject']\n        cie = request.form['cie']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "tuteesignup",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def tuteesignup():\n    return render_template('tuteesignup.html',title='tuteesignup')\n@app.route('/tuteeregister', methods=['GET', 'POST'])\ndef tuteeregister():\n    if request.method == 'POST':\n        usn = request.form['usn']\n        name = request.form['name']\n        email = request.form['email']\n        phone = request.form['phone']\n        branch = request.form['branch']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "tuteeregister",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def tuteeregister():\n    if request.method == 'POST':\n        usn = request.form['usn']\n        name = request.form['name']\n        email = request.form['email']\n        phone = request.form['phone']\n        branch = request.form['branch']\n        sem = request.form['sem']\n        subject = request.form['subject']\n        password = request.form['password']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "profile",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def profile():\n    if 'tutor_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT id,usn, name, email, phone, branch, sem,  subject, cie, fees FROM tutor WHERE id = %s\", (session['tutor_id'],))\n    user = cursor.fetchone()\n    cursor.execute(\"SELECT amount, noclasses FROM earnings WHERE tid = %s\", (session['tutor_id'],))\n    earnings = cursor.fetchone()\n    con.close()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "profile2",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def profile2():\n    if 'tutee_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT id,usn, name, email, phone, branch, sem,  subject FROM tutee WHERE id = %s\", (session['tutee_id'],))\n    user = cursor.fetchone()\n    con.close()\n    return render_template(\"tuteeprofile.html\", user=user)\n@app.route('/login', methods=['GET', 'POST'])",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "login",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def login():\n    if request.method == 'POST':\n        email = request.form['email']\n        password = request.form['password']\n        ltype = request.form['role']\n        if ltype=='tutor':\n            con = dbconnection()\n            cursor = con.cursor()\n            cursor.execute(\"SELECT * FROM tutor WHERE email = %s and password = %s\", (email,password))\n            user = cursor.fetchall()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "manage_profile",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def manage_profile():\n    if 'tutor_id' not in session:\n        return redirect(url_for('loginpage'))\n    user_id = session['tutor_id']\n    con = dbconnection()\n    cursor = con.cursor()\n    if request.method == 'POST':\n        new_phone = request.form['phone']\n        sem = request.form['sem']\n        subject = request.form['subject']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "manage_profile2",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def manage_profile2():\n    if 'tutee_id' not in session:\n        return redirect(url_for('loginpage'))\n    user_id = session['tutee_id']\n    con = dbconnection()\n    cursor = con.cursor()\n    if request.method == 'POST':\n        new_phone = request.form['phone']\n        sem = request.form['sem']\n        subject = request.form['subject']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "viewtutees",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def viewtutees():\n    if 'tutor_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from assigned inner join tutee on assigned.sid=tutee.id where assigned.tid = %s and assigned.status=%s\", (session['tutor_id'],\"Accepted\"))\n    tutees = cursor.fetchall()\n    con.close()\n    return render_template(\"viewtutees.html\", tutees=tutees)\n@app.route('/search_tutees')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "search_tutees",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def search_tutees():\n    query = request.args.get('query', '').lower()\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"\"\"\n        SELECT usn, name, email, phone, branch, sem, subject\n        FROM tutee inner join assigned on tutee.id=assigned.sid\n        WHERE (lower(tutee.usn) LIKE %s OR LOWER(tutee.name) LIKE %s) AND assigned.tid = %s and assigned.status=%s\n    \"\"\", (f'%{query}%', f'%{query}%', int(session['tutor_id']), \"Accepted\"))\n    tutees  = cursor.fetchall()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "viewrequests",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def viewrequests():\n    if 'tutor_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from assigned inner join tutee on assigned.sid=tutee.id where assigned.tid = %s and assigned.status=%s\", (session['tutor_id'],\"Pending\"))\n    tutees = cursor.fetchall()\n    con.close()\n    return render_template(\"viewrequests.html\", tutees=tutees)\n@app.route('/accept')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "accept",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def accept():\n    if 'tutor_id' not in session:\n        return redirect(url_for('loginpage'))\n    tutor_id = session['tutor_id']\n    rowid = request.args.get('id')\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"UPDATE assigned SET status=%s WHERE id=%s\", (\"Accepted\", rowid))\n    con.commit()\n    flash(\"Tutee Accepted!\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "reject",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def reject():\n    if 'tutor_id' not in session:\n        return redirect(url_for('loginpage'))\n    tutor_id = session['tutor_id']\n    rowid = request.args.get('id')\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"UPDATE assigned SET status=%s WHERE id=%s\", (\"Rejected\", rowid))\n    con.commit()\n    flash(\"Tutee Rejected!\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "viewtutors",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def viewtutors():\n    if 'tutee_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from tutor inner join tutee on tutee.sem=tutor.sem and tutee.branch=tutor.branch and tutee.subject=tutor.subject where tutee.id={}\".format(int(session['tutee_id'])))\n    tutors = cursor.fetchall()\n    con.close()\n    return render_template(\"viewtutors.html\", tutors=tutors)\n@app.route('/requesttutor')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "requesttutor",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def requesttutor():\n    if 'tutee_id' not in session:\n        return redirect(url_for('loginpage'))\n    tutee_id = session['tutee_id']\n    tutorid = request.args.get('id')\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from assigned where sid={} and tid={}\".format(int(tutee_id), int(tutorid)))\n    tutors = cursor.fetchall()\n    if tutors:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "search_tutors",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def search_tutors():\n    query = request.args.get('query', '').lower()\n    con = dbconnection()\n    cursor = con.cursor()\n    sql = \"\"\"\n        SELECT * \n        FROM tutor \n        INNER JOIN tutee \n            ON tutee.sem = tutor.sem \n            AND tutee.branch = tutor.branch ",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "mytutors",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def mytutors():\n    if 'tutee_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from assigned inner join tutor on assigned.tid=tutor.id where assigned.sid = {}\".format(int(session['tutee_id'])))\n    tutors = cursor.fetchall()\n    con.close()\n    return render_template(\"mytutors.html\", tutors=tutors)\n@app.route('/deletereq')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "deletereq",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def deletereq():\n    tid = request.args.get('id')\n    print(\"Tutor ID:\", tid)\n    con = dbconnection()\n    cursor = con.cursor()\n    try:\n        cursor.execute(\"DELETE FROM assigned WHERE tid = %s AND sid = %s\", (int(tid), int(session['tutee_id'])))\n        con.commit()\n        if cursor.rowcount == 0:\n            flash(\"⚠️ No matching request found to delete.\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "givefeedbackpage",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def givefeedbackpage():\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from tutor inner join tutee on tutee.sem=tutor.sem and tutee.branch=tutor.branch and tutee.subject=tutor.subject where tutee.id={}\".format(int(session['tutee_id'])))\n    res = cursor.fetchall()\n    return render_template('ugivefeedback.html',res=res,title='feedback')\n@app.route('/savefeedback', methods=['GET', 'POST'])\ndef savefeedback():\n    if request.method == 'POST':\n        tid = request.form['tid']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "savefeedback",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def savefeedback():\n    if request.method == 'POST':\n        tid = request.form['tid']\n        star = request.form['star']\n        description = request.form['description']\n        con = dbconnection()\n        cursor = con.cursor()\n        cursor.execute(\"insert into feedbacks(rating,description,sid,tid)values('{}','{}',{},{})\".format(\n            int(star),description,int(session['tutee_id']),int(tid)))\n        con.commit()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "allfeedbacks",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def allfeedbacks():\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"select * from feedbacks inner join tutor on feedbacks.tid=tutor.id order by feedbacks.id desc\")\n    res = cursor.fetchall()\n    # Convert the rating values to floats\n    res_with_float_ratings = [(item[0], float(item[1]), item[2], item[3], item[4], item[5], item[6],item[7],item[8]) for item in res]\n    return render_template('allfeedbacks.html',res=res_with_float_ratings)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "addresources",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def addresources():\n    return render_template('addresources.html',title='addresources')\n@app.route('/postprojectpage')\ndef postprojectpage():\n    return render_template('postproject.html',title='post project')\n@app.route('/post_project', methods=['GET', 'POST'])\ndef post_project():\n    if request.method == 'POST':",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "postprojectpage",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def postprojectpage():\n    return render_template('postproject.html',title='post project')\n@app.route('/post_project', methods=['GET', 'POST'])\ndef post_project():\n    if request.method == 'POST':\n        title = request.form['title']\n        description = request.form['description']\n        skills = request.form['skills']\n        budget = request.form['budget']\n        deadline = request.form['deadline']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "post_project",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def post_project():\n    if request.method == 'POST':\n        title = request.form['title']\n        description = request.form['description']\n        skills = request.form['skills']\n        budget = request.form['budget']\n        deadline = request.form['deadline']\n        today = datetime.now().date()\n        con = dbconnection()\n        cursor = con.cursor()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "search_projects2",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def search_projects2():\n    query = request.args.get('query', '').lower()\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"\"\"\n        SELECT id, title, description, skills, budget, deadline, pdate, attachment\n        FROM projects\n        WHERE (UPPER(title) LIKE %s OR LOWER(skills) LIKE %s and status=%s)\n    \"\"\", (f'%{query}%', f'%{query}%',\"Registered\"))\n    projects  = cursor.fetchall()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fviewposts",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def fviewposts():\n    if 'user_id' not in session:\n        return redirect(url_for('loginpage'))\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * from projects where status='{}'\".format(\"Registered\"))\n    projects = cursor.fetchall()\n    con.close()\n    return render_template(\"fviewprojects.html\", projects=projects)\n@app.route('/get_least_bid')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_least_bid",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_least_bid():\n    pid = request.args.get('pid', type=int)\n    conn = dbconnection()\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT MIN(bamount) FROM bids WHERE pid = %s\", (pid,))\n    result = cursor.fetchone()\n    least_bid = float(result[0]) if result[0] else 0\n    cursor.close()\n    conn.close()\n    return jsonify({'least_bid': least_bid})",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "submit_bid",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def submit_bid():\n    data = request.get_json()\n    pid = data.get('pid')\n    amount = float(data.get('amount'))\n    uid = session.get('user_id')  # Assuming user is logged in\n    if not uid:\n        return jsonify({'message': 'User not logged in.'}), 401\n    # Check current least bid\n    conn = dbconnection()\n    cursor = conn.cursor()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_least_bid2",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_least_bid2():\n    pid = request.args.get('pid')\n    conn = dbconnection()\n    cur = conn.cursor()\n    cur.execute(\"\"\"\n        SELECT b.id, b.uid, b.bamount, u.name, u.gender, u.email, u.phone\n        FROM bids b\n        JOIN users u ON b.uid = u.id\n        WHERE b.pid = %s\n        ORDER BY CAST(b.bamount AS UNSIGNED) ASC",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "assign_task",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def assign_task():\n    data = request.json\n    pid = data['pid']\n    fid = data['uid']\n    bid = data['bid']\n    eid = session['user_id']\n    conn = dbconnection()\n    cur = conn.cursor()\n    cur.execute(\"INSERT INTO tasks (fid, eid, pid,bid, status) VALUES (%s, %s, %s, %s, %s)\",\n                (fid, eid, pid, bid, '0%'))",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "eviewassignedtasks",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def eviewassignedtasks():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    eid = session['user_id']\n    conn = dbconnection()\n    cursor = conn.cursor()\n    query = \"\"\"\n    SELECT \n        projects.id, projects.title, projects.description, projects.deadline, projects.attachment, projects.pdate,\n        users.id, users.name, users.gender, users.email, users.phone,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_status",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_status(pid):\n    conn = dbconnection()\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT status FROM tasks WHERE pid = %s\", (pid,))\n    result = cursor.fetchone()\n    conn.close()\n    if result:\n        return jsonify({\"status\": result[0]})\n    else:\n        return jsonify({\"status\": \"0%\"})",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_payment_details",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_payment_details(pid, uid, bamount):\n    print(\"hello\")\n    eid = session['user_id']\n    conn = dbconnection()\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT SUM(amount) FROM payments WHERE pid=%s AND fid=%s AND eid=%s\", (pid, uid, eid))\n    total_paid = cursor.fetchone()[0] or 0\n    bid_amount = bamount\n    return jsonify({'total_paid': total_paid, 'bid_amount': bid_amount})\n@app.route('/get_payment_details2/<int:pid>/<int:uid>/<float:bamount>')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_payment_details2",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_payment_details2(pid, uid, bamount):\n    print(\"hello\")\n    fid = session['user_id']\n    conn = dbconnection()\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT SUM(amount) FROM payments WHERE pid=%s AND fid=%s AND eid=%s\", (pid, fid, uid))\n    total_paid = cursor.fetchone()[0] or 0\n    bid_amount = bamount\n    return jsonify({'total_paid': total_paid, 'bid_amount': bid_amount})\n@app.route('/make_payment', methods=['POST'])",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "make_payment",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def make_payment():\n    data = request.json\n    pid = data['pid']\n    fid = data['uid']\n    amount = data['amount']\n    eid = session['user_id']\n    conn = dbconnection()\n    cursor = conn.cursor()\n    cursor.execute(\n        \"INSERT INTO payments (amount, fid, eid, pid) VALUES (%s, %s, %s, %s)\",",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fviewassignedtasks",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def fviewassignedtasks():\n    if 'user_id' not in session:\n        return redirect(url_for('login'))\n    fid = session['user_id']\n    conn = dbconnection()\n    cursor = conn.cursor()\n    query = \"\"\"\n    SELECT \n        projects.id, projects.title, projects.description, projects.deadline, projects.attachment, projects.pdate,\n        users.id, users.name, users.gender, users.email, users.phone,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "update_status",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def update_status(pid, new_status):\n    try:\n        conn = dbconnection()\n        cursor = conn.cursor()\n        cursor.execute(\"UPDATE tasks SET status = %s WHERE pid = %s\", (f\"{new_status}%\", pid))\n        conn.commit()\n        return jsonify({'success': True})\n    except Exception as e:\n        print(\"Error:\", e)\n        return jsonify({'success': False}), 500",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "aboutus",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def aboutus():\n    return render_template(\"aboutus.html\")\n@app.route('/contactus')\ndef contactus():\n    return render_template(\"contactus.html\")\n@app.route('/post_resource', methods=['GET', 'POST'])\ndef post_resource():\n    if request.method == 'POST':\n        title = request.form['title']\n        skills = request.form['skills']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "contactus",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def contactus():\n    return render_template(\"contactus.html\")\n@app.route('/post_resource', methods=['GET', 'POST'])\ndef post_resource():\n    if request.method == 'POST':\n        title = request.form['title']\n        skills = request.form['skills']\n        con = dbconnection()\n        cursor = con.cursor()\n        uploaded_file = request.files['attachment']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "post_resource",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def post_resource():\n    if request.method == 'POST':\n        title = request.form['title']\n        skills = request.form['skills']\n        con = dbconnection()\n        cursor = con.cursor()\n        uploaded_file = request.files['attachment']\n        if uploaded_file.filename==\"\":\n            new_filename=\"\"\n        elif uploaded_file.filename:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "error",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def error():\n    return render_template('error.html')\n@app.route('/aviewresources')\ndef aviewresources():\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * FROM resources\")\n    resources = cursor.fetchall()\n    con.close()\n    return render_template(\"aviewresources.html\", resources=resources)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "aviewresources",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def aviewresources():\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * FROM resources\")\n    resources = cursor.fetchall()\n    con.close()\n    return render_template(\"aviewresources.html\", resources=resources)\n@app.route('/search_resource')\ndef search_resource():\n    query = request.args.get('query', '').lower()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "search_resource",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def search_resource():\n    query = request.args.get('query', '').lower()\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"\"\"\n        SELECT id, title, skills, attachment\n        FROM resources\n        WHERE (UPPER(title) LIKE %s OR LOWER(skills) LIKE %s)\n    \"\"\", (f'%{query}%', f'%{query}%'))\n    resources  = cursor.fetchall()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "delete_resource",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def delete_resource():\n    id = request.args.get('id')\n    print(id)\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"delete from resources where id={}\".format(int(id)))\n    con.commit()\n    con.close()\n    message = Markup(\"<h3> Resource Deleted</h3>\")\n    flash(message)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fviewresources",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def fviewresources():\n    con = dbconnection()\n    cursor = con.cursor()\n    cursor.execute(\"SELECT * FROM resources\")\n    resources = cursor.fetchall()\n    con.close()\n    return render_template(\"fviewresources.html\", resources=resources)\nif __name__ == '__main__':\n    app.run(debug=True,host='0.0.0.0',port=5000)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app = Flask(__name__)\napp.config['SECRET_KEY'] = 'secret_key'\ndef dbconnection():\n    con = mq.connect(host='localhost', database='findmytutor',user='root',password='root')\n    return con\n@app.route('/')\ndef home():\n    return render_template('index.html', title='home')\n@app.route('/loginpage')\ndef loginpage():",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['SECRET_KEY']",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app.config['SECRET_KEY'] = 'secret_key'\ndef dbconnection():\n    con = mq.connect(host='localhost', database='findmytutor',user='root',password='root')\n    return con\n@app.route('/')\ndef home():\n    return render_template('index.html', title='home')\n@app.route('/loginpage')\ndef loginpage():\n    return render_template('login.html',title='login')",
+        "detail": "app",
+        "documentation": {}
+    }
+]

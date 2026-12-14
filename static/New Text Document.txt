@@ -1,0 +1,9 @@
+const validYear = 2025;
+
+    window.onload = function() {
+      const currentYear = new Date().getFullYear();
+      if (currentYear !== validYear) {
+        // Redirect to error page if year doesn't match
+        window.location.href = "error.html"; // Make sure error.html exists
+      }
+    };

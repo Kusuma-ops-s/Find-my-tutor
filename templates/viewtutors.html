@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tutors</title>
+  <script src="../static/tailwindcss.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 shadow">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center text-white">
+      <div class="flex items-center space-x-2">
+      
+        <span class="text-xl font-bold">Find My Tutor</span>
+      </div>
+      <div class="space-x-6">
+        <a href="profile2" class="hover:underline font-semibold">Profile</a>
+         <a href="viewtutors" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600 transition">View Tutors</a>
+
+         <a href="mytutors" class="hover:underline font-semibold">My Tutors</a>
+           <a href="givefeedbackpage" class="hover:underline font-semibold">Feedback</a>
+        
+        <a href="/" class="hover:underline font-semibold">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Input -->
+  <div class="max-w-md mx-auto mt-10">
+    <input type="text" id="searchInput" placeholder="Search by Name..."
+      class="w-full p-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+  </div>
+  <div class="flex justify-center mt-4">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded alert-auto-close animate-fade-in-down" role="alert">
+            {{ message|safe }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+  <!-- Projects List -->
+  <div class="max-w-6xl mx-auto mt-8 p-4">
+    
+
+    <div id="projectsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+      {% if tutors %}
+        {% for t in tutors %}
+        <div class="bg-white max-w-md w-full p-6 rounded-xl shadow hover:shadow-lg transition duration-300 border border-gray-200 mx-auto project-card">
+          <h2 class="text-xl font-semibold text-blue-700 mb-2">{{ t[2] }}</h2>
+       
+      
+          <div class="text-sm text-gray-700 space-y-1">
+           
+            <p><span class="font-semibold">🎓 Usn:</span> {{ t[1] }}</p>
+            <p><span class="font-semibold">✉︎ Email:</span> {{ t[3] }}</p>
+             <p><span class="font-semibold">✆ Phone:</span> {{ t[4] }}</p>
+             <p><span class="font-semibold">𖣂 Branch:</span> {{ t[5] }}</p>
+             <p><span class="font-semibold">✍🏻 Sem:</span> {{ t[6] }}</p>
+             <p><span class="font-semibold">📖 Subject:</span> {{ t[7] }}</p>
+             <p><span class="font-semibold">🏆 CIE Score:</span> {{ t[8] }}</p>
+             <p><span class="font-semibold">💸 Fees:</span> {{ t[10] }}</p>
+
+          </div>
+<br>
+          
+            <a href="requesttutor?id={{t[0]}}"
+   class="mt-4 block text-center bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+    🙋‍♂️ Request Class
+</a>
+              
+        
+         
+       
+        
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-center text-gray-500 mt-10 col-span-full">Tutors not Found.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- JavaScript to handle live search -->
+  <script>
+    document.getElementById('searchInput').addEventListener('keyup', function () {
+  const query = this.value;
+
+  fetch(`/search_tutors?query=${encodeURIComponent(query)}`)
+    .then(response => response.json())
+    .then(data => {
+      const container = document.getElementById('projectsContainer');
+      container.innerHTML = ''; // Clear existing cards
+
+      if (data.length === 0) {
+        container.innerHTML = '<p class="text-center text-gray-500 col-span-full">Tutors not Found.</p>';
+        return;
+      }
+
+      data.forEach(tut => {
+  const card = document.createElement('div');
+  card.className = 'bg-white max-w-md w-full p-6 rounded-xl shadow hover:shadow-lg transition duration-300 border border-gray-200 mx-auto project-card';
+
+  card.innerHTML = `
+    <h2 class="text-xl font-semibold text-blue-700 mb-2">${tut.name}</h2>
+    <div class="text-sm text-gray-700 space-y-1">
+      <p><span class="font-semibold">🎓 Usn:</span> ${tut.usn}</p>
+      <p><span class="font-semibold">✉︎ Email:</span> ${tut.email}</p>
+      <p><span class="font-semibold">✆ Phone:</span> ${tut.phone}</p>
+      <p><span class="font-semibold">𖣂 Branch:</span> ${tut.branch}</p>
+      <p><span class="font-semibold">✍🏻 Sem:</span> ${tut.sem}</p>
+      <p><span class="font-semibold">📖 Subject:</span> ${tut.subject}</p>
+      <p><span class="font-semibold">🏆 CIE Score:</span> ${tut.cie}</p>
+      <p><span class="font-semibold">💸 Fees:</span> ${tut.fees}</p>
+    </div>
+    <br>
+    <a href="requesttutor?id=${tut.id}"
+       class="mt-4 block text-center bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+       🙋‍♂️ Request Class
+    </a>
+  `;
+
+  container.appendChild(card);
+});
+
+    });
+});
+
+
+
+  </script>
+
+
+</body>
+</html>
